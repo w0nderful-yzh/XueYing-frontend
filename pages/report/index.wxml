@@ -1,0 +1,70 @@
+<view class="container">
+  <view wx:if="{{report}}">
+    <view class="report-card">
+      <view class="row-between">
+        <view>
+          <view class="section-title">{{report.taskName}} · 本次复盘</view>
+          <view class="section-subtitle">{{report.startAtText}}</view>
+        </view>
+        <view class="status-tag {{report.avgFocus >= 75 ? 'status-good' : 'status-mid'}}">
+          平均专注 {{report.avgFocus}}
+        </view>
+      </view>
+
+      <view class="grid-2 m-t-28">
+        <view class="metric-card">
+          <view class="metric-label">总学习时长</view>
+          <view class="metric-value">{{report.totalMinutes}}</view>
+          <view class="metric-desc">分钟</view>
+        </view>
+        <view class="metric-card">
+          <view class="metric-label">有效学习时长</view>
+          <view class="metric-value">{{report.effectiveMinutes}}</view>
+          <view class="metric-desc">分钟</view>
+        </view>
+        <view class="metric-card">
+          <view class="metric-label">最长高效专注</view>
+          <view class="metric-value">{{report.longestFocus}}</view>
+          <view class="metric-desc">分钟</view>
+        </view>
+        <view class="metric-card">
+          <view class="metric-label">疲劳高发片段</view>
+          <view class="metric-value">{{report.fatigueSlots}}</view>
+          <view class="metric-desc">个</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section-card m-t-24">
+      <view class="section-title">专注趋势</view>
+      <canvas canvas-id="reportLineCanvas" style="width: 100%; height: 280rpx;" width="640" height="280"></canvas>
+    </view>
+
+    <view class="section-card m-t-24">
+      <view class="section-title">状态分布</view>
+      <canvas canvas-id="reportBarCanvas" style="width: 100%; height: 280rpx;" width="640" height="280"></canvas>
+      <block wx:for="{{report.distribution}}" wx:key="label">
+        <view class="row-between m-t-20">
+          <view>{{item.label}}</view>
+          <view class="text-muted">{{item.value}} 段</view>
+        </view>
+      </block>
+    </view>
+
+    <view class="section-card m-t-24">
+      <view class="section-title">本次结论</view>
+      <view class="m-t-24">{{report.summary}}</view>
+      <view class="m-t-24 text-muted">下一次建议：{{report.nextAdvice}}</view>
+    </view>
+
+    <view class="row-between m-t-28">
+      <button class="btn-secondary" style="width: 48%;" bindtap="goStudy">再来一次</button>
+      <button class="btn-primary" style="width: 48%;" bindtap="goHistory">查看历史</button>
+    </view>
+  </view>
+
+  <view wx:else class="empty-box card">
+    <view>还没有可展示的报告</view>
+    <button class="btn-primary m-t-28" bindtap="goStudy">去开始一次学习</button>
+  </view>
+</view>

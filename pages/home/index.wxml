@@ -1,0 +1,59 @@
+<view class="container">
+  <view class="hero-card">
+    <view class="row-between">
+      <view>
+        <view class="section-title">学映 · EEG 学习状态反馈</view>
+        <view class="section-subtitle">把“监测—分析—反馈—复盘”做成可演示的小程序 demo</view>
+      </view>
+      <view class="status-tag {{summary.connected ? 'status-good' : 'status-mid'}}">
+        {{summary.connected ? '设备已连接' : '模拟模式'}}
+      </view>
+    </view>
+
+    <view class="grid-2 m-t-28">
+      <view class="metric-card">
+        <view class="metric-label">最近一次总时长</view>
+        <view class="metric-value">{{summary.todayMinutes}}</view>
+        <view class="metric-desc">分钟</view>
+      </view>
+      <view class="metric-card">
+        <view class="metric-label">有效学习时长</view>
+        <view class="metric-value">{{summary.effectiveMinutes}}</view>
+        <view class="metric-desc">分钟</view>
+      </view>
+      <view class="metric-card">
+        <view class="metric-label">平均专注度</view>
+        <view class="metric-value">{{summary.avgFocus}}</view>
+        <view class="metric-desc">/100</view>
+      </view>
+      <view class="metric-card">
+        <view class="metric-label">当前设备</view>
+        <view class="metric-value" style="font-size: 32rpx; line-height: 1.3;">{{summary.deviceName}}</view>
+        <view class="metric-desc">实时状态输入源</view>
+      </view>
+    </view>
+
+    <view class="m-t-28 text-muted">{{summary.currentSuggestion}}</view>
+
+    <view class="row-between m-t-32">
+      <button class="btn-secondary" style="width: 48%;" bindtap="goDevice">连接设备</button>
+      <button class="btn-primary" style="width: 48%;" bindtap="goStudy">开始体验</button>
+    </view>
+  </view>
+
+  <view class="section-card m-t-24">
+    <view class="section-title">你这个 demo 重点展示什么</view>
+    <view class="list-item m-t-12">
+      <view>实时显示专注度、认知负荷、疲劳度、唤醒度</view>
+      <view class="text-small text-muted m-t-20">用模拟数据先把“能看见状态变化”做出来</view>
+    </view>
+    <view class="list-item">
+      <view>学习中即时提示</view>
+      <view class="text-small text-muted m-t-20">比如疲劳上升、负荷过高、专注下降的即时干预</view>
+    </view>
+    <view class="list-item">
+      <view>学习后复盘报告</view>
+      <view class="text-small text-muted m-t-20">包含有效学习时长、状态占比、最长高效专注时段与建议</view>
+    </view>
+  </view>
+</view>

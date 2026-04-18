@@ -1,0 +1,47 @@
+<view class="container">
+  <view class="card">
+    <view class="row-between">
+      <view>
+        <view class="section-title">脑电设备连接</view>
+        <view class="section-subtitle">demo 默认支持模拟设备，后续可替换为 BLE 真连接</view>
+      </view>
+      <view class="status-tag {{connection.connected ? 'status-good' : 'status-mid'}}">
+        {{connection.connected ? '已连接' : '未连接'}}
+      </view>
+    </view>
+
+    <view class="m-t-24 text-muted">当前连接：{{connection.deviceName}}</view>
+    <button class="btn-secondary m-t-24" bindtap="connectMock">一键进入模拟连接</button>
+  </view>
+
+  <view class="section-card m-t-24">
+    <view class="section-title">可用设备</view>
+    <block wx:for="{{devices}}" wx:key="id">
+      <view class="list-item">
+        <view class="row-between">
+          <view>
+            <view>{{item.name}}</view>
+            <view class="text-small text-muted m-t-20">电量 {{item.battery}}% · 信号 {{item.signal}}</view>
+          </view>
+          <button class="btn-primary" style="width: 180rpx; height: 72rpx; line-height: 72rpx;" data-id="{{item.id}}" data-name="{{item.name}}" data-battery="{{item.battery}}" bindtap="connectDevice">连接</button>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view class="section-card m-t-24">
+    <view class="section-title">后续接真设备时怎么替换</view>
+    <view class="list-item m-t-12">
+      <view>1. 扫描 BLE 设备</view>
+      <view class="text-small text-muted m-t-20">把当前 mock 设备列表替换成蓝牙扫描结果</view>
+    </view>
+    <view class="list-item">
+      <view>2. 建立连接并订阅特征值</view>
+      <view class="text-small text-muted m-t-20">把实时数据更新逻辑改成读取脑电流数据</view>
+    </view>
+    <view class="list-item">
+      <view>3. 上传后端推理结果</view>
+      <view class="text-small text-muted m-t-20">前端只保留展示与交互，状态计算交给后端</view>
+    </view>
+  </view>
+</view>

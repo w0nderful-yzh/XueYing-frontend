@@ -1,0 +1,53 @@
+<view class="container">
+  <view class="card profile-card">
+    <view class="profile-row">
+      <view class="avatar">{{user.avatarText}}</view>
+      <view class="profile-main">
+        <view class="profile-name">{{user.name}}</view>
+        <view class="profile-id">ID: {{user.id}}</view>
+      </view>
+      <button class="edit-btn" bindtap="onEditProfile">编辑资料</button>
+    </view>
+
+    <view class="stats-row">
+      <view class="stat-item" wx:for="{{stats}}" wx:key="label">
+        <view class="stat-value">{{item.value}}</view>
+        <view class="stat-label">{{item.label}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-card m-t-24">
+    <view class="section-title">常用功能</view>
+    <view class="quick-grid m-t-24">
+      <view
+        class="quick-item"
+        wx:for="{{quickActions}}"
+        wx:key="key"
+        data-title="{{item.title}}"
+        bindtap="onTapQuick"
+      >
+        <view class="quick-icon">{{item.icon}}</view>
+        <view class="quick-title">{{item.title}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-card m-t-24">
+    <view
+      class="menu-item"
+      wx:for="{{menus}}"
+      wx:key="key"
+      data-title="{{item.title}}"
+      bindtap="onTapMenu"
+    >
+      <view class="menu-left">
+        <view class="menu-icon">{{item.icon}}</view>
+        <view>{{item.title}}</view>
+      </view>
+      <view class="menu-arrow">></view>
+    </view>
+  </view>
+
+  <button class="logout-btn m-t-24" bindtap="onLogout">退出登录</button>
+</view>

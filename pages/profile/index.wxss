@@ -1,0 +1,158 @@
+.profile-card {
+  padding-bottom: 24rpx;
+}
+
+.profile-row {
+  display: flex;
+  align-items: center;
+}
+
+.avatar {
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 56rpx;
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44rpx;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.profile-main {
+  margin-left: 20rpx;
+  flex: 1;
+}
+
+.profile-name {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.profile-id {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #64748b;
+}
+
+.edit-btn {
+  height: 64rpx;
+  line-height: 64rpx;
+  padding: 0 24rpx;
+  border-radius: 999rpx;
+  background: #eff6ff;
+  color: #2563eb;
+  border: none;
+  font-size: 24rpx;
+}
+
+.edit-btn::after {
+  border: none;
+}
+
+.stats-row {
+  margin-top: 30rpx;
+  display: flex;
+  justify-content: space-between;
+}
+
+.stat-item {
+  width: 32%;
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.stat-label {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #64748b;
+}
+
+.quick-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.quick-item {
+  width: 25%;
+  text-align: center;
+}
+
+.quick-icon {
+  width: 72rpx;
+  height: 72rpx;
+  margin: 0 auto;
+  border-radius: 36rpx;
+  background: #f1f5f9;
+  color: #2563eb;
+  font-size: 32rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.quick-title {
+  margin-top: 14rpx;
+  font-size: 24rpx;
+  color: #334155;
+}
+
+.menu-item {
+  height: 90rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1rpx solid #eef2f7;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-left {
+  display: flex;
+  align-items: center;
+  color: #0f172a;
+}
+
+.menu-icon {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 24rpx;
+  background: #f8fafc;
+  color: #475569;
+  margin-right: 16rpx;
+  font-size: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.menu-arrow {
+  color: #94a3b8;
+  font-size: 28rpx;
+}
+
+.logout-btn {
+  height: 84rpx;
+  line-height: 84rpx;
+  border-radius: 16rpx;
+  background: #fff1f2;
+  color: #e11d48;
+  border: none;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.logout-btn::after {
+  border: none;
+}

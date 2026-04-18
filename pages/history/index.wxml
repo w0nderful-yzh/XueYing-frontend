@@ -1,0 +1,29 @@
+<view class="container">
+  <view class="card">
+    <view class="section-title">学习历史</view>
+    <view class="section-subtitle">展示每次学习的时长、平均专注度和建议，支持点进详情。</view>
+
+    <view wx:if="{{history.length}}" class="m-t-20">
+      <block wx:for="{{history}}" wx:key="sessionId">
+        <view class="list-item" data-index="{{index}}" bindtap="openReport">
+          <view class="row-between">
+            <view>
+              <view>{{item.taskName}}</view>
+              <view class="text-small text-muted m-t-20">{{item.startAtText}}</view>
+            </view>
+            <view class="status-tag {{item.avgFocus >= 75 ? 'status-good' : 'status-mid'}}">{{item.avgFocus}}</view>
+          </view>
+          <view class="row-between m-t-20 text-small text-muted">
+            <view>总时长 {{item.totalMinutes}} 分钟</view>
+            <view>有效 {{item.effectiveMinutes}} 分钟</view>
+          </view>
+          <view class="m-t-20 text-small text-muted">{{item.nextAdvice}}</view>
+        </view>
+      </block>
+    </view>
+
+    <view wx:else class="empty-box">
+      还没有学习历史，先去做一次 demo 演示吧。
+    </view>
+  </view>
+</view>
